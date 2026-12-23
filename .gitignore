@@ -1,0 +1,24 @@
+# Nix
+result
+result-*
+.direnv/
+# State devenv left in older clones (environment, stashed diffs)
+/.devenv/
+/.pre-commit-config.yaml
+
+# Secrets (sops-encrypted secrets.yaml files under modules/hosts/ are fine)
+secrets.env
+.env
+.env.*
+*.agekey
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
