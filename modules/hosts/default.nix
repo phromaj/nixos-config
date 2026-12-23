@@ -13,6 +13,11 @@ in
     bat
     git
     dev
+    claude
     agent-settings
+    codex
+    copilot
+    pi
+    antigravity
   ];
 }
