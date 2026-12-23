@@ -21,5 +21,6 @@ in
     copilot
     pi
     antigravity
+    rex
   ];
 }

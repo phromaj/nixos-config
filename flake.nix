@@ -25,6 +25,10 @@
     };
     # Use the same nixpkgs as the signed installer in the upstream cache.
     sops-nix.url = "github:Mic92/sops-nix";
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # The web stack's start page (modules/web-stack/portal.nix).
     portal = {

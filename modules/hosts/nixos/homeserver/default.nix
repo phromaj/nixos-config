@@ -20,6 +20,7 @@ in
 
       backup-mirror
       ci-publish
+      rex
       adguardhome
       immich
     ];

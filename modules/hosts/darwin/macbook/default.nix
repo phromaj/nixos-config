@@ -18,6 +18,8 @@ in
     modules = with darwin; [
       base
       macbook
+
+      rex
     ];
   };
 
