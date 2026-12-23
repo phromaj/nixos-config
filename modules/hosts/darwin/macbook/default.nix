@@ -19,6 +19,7 @@ in
       base
       macbook
 
+      hammerspoon
       rex
       skills
     ];
@@ -30,8 +31,11 @@ in
     home-manager.users.alice.imports = with homeManager; [
       base
       common
+      macbook
 
       opencode-browse
+      vscode
+      hammerspoon
       rustdesk
     ];
   };
