@@ -12,6 +12,12 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nix-darwin = {
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
+      inputs.nixpkgs.follows = "nixpkgs-darwin";
+    };
+    # Installs and pins Homebrew itself (modules/hosts/darwin/macbook/homebrew.nix).
+    nix-homebrew.url = "github:zhaofengli/nix-homebrew";
 
     disko = {
       url = "github:nix-community/disko";
