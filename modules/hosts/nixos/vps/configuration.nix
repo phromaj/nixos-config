@@ -1,4 +1,5 @@
-# vps's account details.
+# vps's account details, and its place in deployment
+# (modules/services/deploy.nix).
 {
   flake.modules.nixos.vps = {
     # Fixed ids: restored data is owned by 1000:1000.
@@ -14,5 +15,15 @@
       linger = true;
     };
     users.groups.web.gid = 1000;
+
+    deploy = {
+      # The web stack's data.
+      snapshots = [ "/opt" ];
+      peer = {
+        address = "100.64.0.1"; # homeserver
+        hostKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMBBXjgUw60igHtF5vY6QcI4oo7+wYwc2f6ISPoe2BKN";
+        key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILsRyYifuaAepAzpUcZAnqs+HwZU5Ia5y4XxiSj+uvVs homeserver-confirm";
+      };
+    };
   };
 }
