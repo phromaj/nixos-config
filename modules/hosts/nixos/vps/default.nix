@@ -20,6 +20,8 @@ in
       base
       server
       vps
+
+      web-stack
     ];
   };
 
