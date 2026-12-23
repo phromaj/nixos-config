@@ -26,6 +26,7 @@ in
     nixpkgs.hostPlatform = "aarch64-darwin";
     home-manager.users.alice.imports = with homeManager; [
       base
+      common
     ];
   };
 }
