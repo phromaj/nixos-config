@@ -1,0 +1,50 @@
+# CI on Woodpecker (woodpecker.example.com, on vps): checks every commit.
+# It holds no write access to GitHub. Every machine builds its own
+# configuration natively, reached over SSH with a key restricted to
+# "build this commit" (modules/services/ci/builder.nix): the NUC runs the tests and
+# builds x86_64-linux, vps builds aarch64-linux and evaluates the Mac.
+# The NUC itself updates dependencies and publishes checked commits to
+# validated (modules/services/ci/publish.nix).
+# No pull_request event: steps run on the host, so code from a fork must never start one.
+labels:
+  type: ci
+
+when:
+  - event: push
+    branch: main
+  - event: manual
+
+variables:
+  - &builder_key
+    CI_BUILDER_KEY:
+      from_secret: ci_builder_key
+
+# depends_on: [] runs the steps in parallel; each uses its own target.
+steps:
+  - name: tests
+    image: bash
+    depends_on: []
+    environment: *builder_key
+    commands:
+      - bash scripts/ci/build.sh 100.64.0.1 checks
+
+  - name: homeserver
+    image: bash
+    depends_on: []
+    environment: *builder_key
+    commands:
+      - bash scripts/ci/build.sh 100.64.0.1 homeserver
+
+  - name: vps
+    image: bash
+    depends_on: []
+    environment: *builder_key
+    commands:
+      - bash scripts/ci/build.sh 203.0.113.10 vps
+
+  - name: macbook
+    image: bash
+    depends_on: []
+    environment: *builder_key
+    commands:
+      - bash scripts/ci/build.sh 203.0.113.10 macbook

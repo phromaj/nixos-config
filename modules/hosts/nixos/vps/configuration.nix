@@ -1,5 +1,5 @@
-# vps's account details, and its place in deployment
-# (modules/services/deploy.nix).
+# vps's account details, and its place in deployment and CI
+# (modules/services/deploy.nix, ci/).
 {
   flake.modules.nixos.vps = {
     # Fixed ids: restored data is owned by 1000:1000.
@@ -24,6 +24,19 @@
         hostKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMBBXjgUw60igHtF5vY6QcI4oo7+wYwc2f6ISPoe2BKN";
         key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILsRyYifuaAepAzpUcZAnqs+HwZU5Ia5y4XxiSj+uvVs homeserver-confirm";
       };
+    };
+
+    ci = {
+      # Builds aarch64-linux and evaluates the Mac; its Woodpecker steps run
+      # on this host (native local agents).
+      targets = [
+        "vps"
+        "macbook"
+      ];
+      from = [
+        "127.0.0.1/32"
+        "203.0.113.10/32"
+      ];
     };
   };
 }

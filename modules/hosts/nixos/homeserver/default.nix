@@ -19,6 +19,7 @@ in
       homeserver
 
       backup-mirror
+      ci-publish
       adguardhome
     ];
   };
