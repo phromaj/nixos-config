@@ -16,6 +16,8 @@ in
     claude
     agent-settings
     codex
+    opencode
+    opencode-cloudflare
     copilot
     pi
     antigravity

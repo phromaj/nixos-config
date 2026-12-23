@@ -1,0 +1,44 @@
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -186,27 +186,28 @@
+         // (keymap layers need a live solid owner — see the slot comment).
+         const acceptLayer = () => ({
+             priority: 1000,
+-            // Keep the binding inside the prompt textarea: a ready suggestion must
+-            // never intercept the right arrow in dialogs, editors, or shell mode.
+-            target: () => {
+-                const editor = focusedPrompt();
+-                if (!editor || isShellMode(context))
+-                    return null;
+-                return editor;
+-            },
++            // A target accessor is resolved by Solid, not on every keypress.
++            // The renderer focus is not a signal: guard the live prompt at
++            // dispatch time instead of retaining a replaced/destroyed textarea.
+             commands: [
+                 {
+                     id: "opencode-next-prompt.accept",
+                     title: "Accept next-prompt suggestion",
+                     group: "next-prompt",
+-                    enabled: () => store.read().kind === "ready",
++                    enabled: () => {
++                        const editor = focusedPrompt();
++                        return store.read().kind === "ready"
++                            && editor?.traits?.owner === "opencode"
++                            && editor?.traits?.role === "prompt"
++                            && promptInputIsEmpty();
++                    },
+                     bind: options.acceptKey,
+                     run: () => {
+                         debug("accept key", { kind: store.read().kind, empty: promptInputIsEmpty() });
+-                        if (promptInputIsEmpty())
+-                            accept();
+-                        // Fall through so the key keeps its default cursor behavior.
+-                        return false;
++                        if (!promptInputIsEmpty())
++                            return false;
++                        accept();
++                        // Consume the key after insertion; only unhandled keys fall through.
+                     },
+                 },
+             ],

@@ -28,6 +28,7 @@ in
       base
       common
 
+      opencode-browse
       rustdesk
     ];
   };
