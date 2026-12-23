@@ -26,6 +26,12 @@
     # Use the same nixpkgs as the signed installer in the upstream cache.
     sops-nix.url = "github:Mic92/sops-nix";
 
+    # The web stack's start page (modules/web-stack/portal.nix).
+    portal = {
+      url = "github:phromaj/portal";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";

@@ -535,6 +535,26 @@
         "type": "github"
       }
     },
+    "portal": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794734746,
+        "narHash": "sha256-8rVaSuQxhuXSFXWGXc5MRzCmdK+dJidckkihLKBlx+I=",
+        "owner": "phromaj",
+        "repo": "portal",
+        "rev": "0294ecede4271cb1d4549f88ecb4285cf6860dd2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "phromaj",
+        "repo": "portal",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "determinate": "determinate",
@@ -549,6 +569,7 @@
         "nixpkgs": "nixpkgs_4",
         "nixpkgs-darwin": "nixpkgs-darwin",
         "nixpkgs-unstable": "nixpkgs-unstable",
+        "portal": "portal",
         "sops-nix": "sops-nix"
       }
     },
