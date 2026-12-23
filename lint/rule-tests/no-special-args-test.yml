@@ -1,0 +1,6 @@
+id: no-special-args
+valid:
+  - "{ inputs, ... }: { nixos.base = { inherit inputs; }; }"
+invalid:
+  - "{ flake.nixosConfigurations.x = lib.nixosSystem { specialArgs = { inherit inputs; }; }; }"
+  - "{ home-manager.extraSpecialArgs = { }; }"

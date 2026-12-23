@@ -1,0 +1,11 @@
+id: no-masked-nix-eval
+language: bash
+severity: error
+message: Capture nix eval output before printing it so CI sees failures.
+rule:
+  kind: command_substitution
+  regex: '(\bnix|\$\{nix\[@\]\}")\s+eval\s'
+  inside:
+    kind: command
+    stopBy: end
+    has: { field: name, regex: '^(echo|printf)$' }

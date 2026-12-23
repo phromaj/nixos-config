@@ -1,0 +1,10 @@
+id: no-nix-env-install
+language: bash
+severity: error
+message: nix-env installs are imperative and bypass this repo.
+note: Declare the package in its feature (`home.packages`, `environment.systemPackages`) and rebuild; for a one-off, `nix shell nixpkgs#<pkg>`.
+rule:
+  kind: command
+  all:
+    - has: { field: name, regex: ^nix-env$ }
+    - has: { field: argument, regex: ^(-i|--install|-iA)$ }

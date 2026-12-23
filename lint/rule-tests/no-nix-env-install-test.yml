@@ -1,0 +1,7 @@
+id: no-nix-env-install
+valid:
+  - 'nix-env -p "$profile" --set "$next"'
+  - 'nix-env --list-generations'
+invalid:
+  - 'nix-env -i hello'
+  - 'nix-env -iA nixpkgs.hello'

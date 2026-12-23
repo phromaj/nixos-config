@@ -1,0 +1,6 @@
+id: no-host-conditionals
+valid:
+  - '{ config, ... }: { networking.hostName = config.host.state.version; }'
+invalid:
+  - '{ config, ... }: { x = if config.host.name == "homeserver" then 1 else 2; }'
+  - '{ osConfig, ... }: { y = osConfig.host.name; }'

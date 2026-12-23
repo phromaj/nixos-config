@@ -1,0 +1,9 @@
+id: no-store-paths
+language: nix
+severity: error
+message: Hard-coded /nix/store path.
+note: Interpolate the package (`${pkgs.foo}`, `${lib.getExe pkgs.foo}`) so the path follows the pinned inputs.
+rule:
+  any:
+    - { kind: string_fragment, regex: '/nix/store/[a-z0-9]{32}' }
+    - { kind: path_expression, regex: '^/nix/store/' }

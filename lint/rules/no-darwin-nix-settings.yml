@@ -1,0 +1,10 @@
+id: no-darwin-nix-settings
+language: nix
+severity: error
+message: On macOS, Determinate Nix owns nix.conf; use determinateNix.customSettings, never nix.settings.
+note: Configure macOS Nix settings via `determinateNix.customSettings` (modules/general/nix.nix).
+files: [modules/hosts/darwin/**, modules/programs/darwin/**]
+rule:
+  kind: attrpath
+  regex: (^|\.)nix\.settings(\.|$)
+  inside: { kind: binding }

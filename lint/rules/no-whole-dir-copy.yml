@@ -1,0 +1,9 @@
+id: no-whole-dir-copy
+language: nix
+severity: error
+message: "`./.` copies this whole directory, modules included, into the store."
+note: Reference individual files (`./foo.sh`) or an assets-only subfolder (`./assets`).
+files: [modules/**]
+rule:
+  kind: path_expression
+  regex: ^\./?\.?/?$

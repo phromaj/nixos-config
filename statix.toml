@@ -1,0 +1,2 @@
+# Repeated keys (`nixos.base = …; nixos.server = …;`) are the dendritic layout.
+disabled = ["repeated_keys"]

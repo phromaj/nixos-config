@@ -1,0 +1,11 @@
+id: configurations-in-hosts
+language: nix
+severity: error
+message: Machines are assembled only in modules/hosts/<machine>/.
+note: Declare `flake.nixosConfigurations.<machine>` or `flake.darwinConfigurations.<machine>` in that machine's default.nix; features add to modules instead.
+files: [modules/**]
+ignores: [modules/hosts/**]
+rule:
+  kind: attrpath
+  regex: (^|\.)(nixos|darwin)Configurations(\.|$)
+  inside: { kind: binding }

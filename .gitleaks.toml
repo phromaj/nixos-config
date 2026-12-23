@@ -1,0 +1,8 @@
+# gitleaks: default rules; tool state the lint's directory scan must skip
+# (direnv caches the dev shell's environment under .direnv/).
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "untracked tool state"
+paths = ['''(^|/)\.direnv/''']

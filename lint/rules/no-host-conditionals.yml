@@ -1,0 +1,10 @@
+id: no-host-conditionals
+language: nix
+severity: error
+message: Features stay machine-agnostic; host.name is read only under modules/hosts/.
+note: Put a machine's value in its folder (modules/hosts/<platform>/<machine>/) or in a module option that machine sets.
+files: [modules/**]
+ignores: [modules/hosts/**]
+rule:
+  kind: select_expression
+  regex: (^|\.)host\.name$

@@ -1,0 +1,8 @@
+id: no-masked-nix-eval
+valid:
+  - 'out=$(nix eval --raw .#value)'
+  - 'echo "result: $out"'
+  - 'echo "$(hostname)"'
+invalid:
+  - 'echo "result: $(nix eval --raw .#value)"'
+  - 'printf "%s" "$("${nix[@]}" eval --raw "$flake#$attr")"'

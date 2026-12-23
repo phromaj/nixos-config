@@ -1,0 +1,8 @@
+id: no-special-args
+language: nix
+severity: error
+message: specialArgs is forbidden here (dendritic anti-pattern).
+note: Capture `inputs` and shared values from the flake-parts module arguments (`{ inputs, config, ... }:` at the top of the file) instead.
+rule:
+  kind: identifier
+  regex: ^(extra)?[sS]pecialArgs$

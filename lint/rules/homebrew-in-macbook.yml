@@ -1,0 +1,11 @@
+id: homebrew-in-macbook
+language: nix
+severity: error
+message: Homebrew is configured only in modules/hosts/darwin/macbook/homebrew.nix.
+note: Add Mac apps, fonts and macOS-only CLIs there; configure such an app through Home Manager with `package = null`.
+files: [modules/**]
+ignores: [modules/hosts/darwin/macbook/homebrew.nix]
+rule:
+  kind: attrpath
+  regex: (^|\.)homebrew(\.|$)
+  inside: { kind: binding }

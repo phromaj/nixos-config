@@ -1,0 +1,6 @@
+id: no-darwin-nix-settings
+valid:
+  - '{ determinateNix.customSettings.warn-dirty = false; }'
+invalid:
+  - '{ nix.settings.warn-dirty = false; }'
+  - '{ flake.modules.darwin.macbook.nix.settings.trusted-users = [ "root" ]; }'

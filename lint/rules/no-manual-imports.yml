@@ -1,0 +1,11 @@
+id: no-manual-imports
+language: nix
+severity: error
+message: Modules are imported by import-tree, never by hand.
+note: Every .nix under modules/ is already a flake-parts module. A file meant to be imported by hand must start with `_` (import-tree skips it).
+files: [modules/**]
+rule:
+  kind: path_expression
+  regex: \.nix$
+  not:
+    regex: (^|/)_[^/]*\.nix$

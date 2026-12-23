@@ -1,0 +1,5 @@
+id: configurations-in-hosts
+valid:
+  - '{ config, ... }: { x = config.flake.nixosConfigurations; }'
+invalid:
+  - '{ flake.nixosConfigurations.extra = { }; }'

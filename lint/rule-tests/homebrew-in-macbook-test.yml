@@ -1,0 +1,5 @@
+id: homebrew-in-macbook
+valid:
+  - '{ darwin.macbook.programs.rex.package = null; }'
+invalid:
+  - '{ darwin.macbook.homebrew.casks = [ "x" ]; }'

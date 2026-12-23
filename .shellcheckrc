@@ -1,0 +1,3 @@
+# Most files of scripts/ are fragments: Nix adds the shebang (bash) and
+# prepends their variables (each file names them; SC2154 is disabled there).
+shell=bash

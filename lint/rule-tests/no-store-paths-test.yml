@@ -1,0 +1,5 @@
+id: no-store-paths
+valid:
+  - '{ x = "${pkgs.hello}/bin/hello"; y = "/nix/var/nix/profiles/system"; }'
+invalid:
+  - '{ x = "/nix/store/7kcwslr98ahgivprci1qfzgmi6mrgjds-nixfmt-1.5.0/bin/nixfmt"; }'

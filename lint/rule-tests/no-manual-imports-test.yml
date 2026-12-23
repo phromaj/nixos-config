@@ -1,0 +1,6 @@
+id: no-manual-imports
+valid:
+  - "{ x = import ./_helpers.nix; y = ./config.toml; }"
+invalid:
+  - "{ imports = [ ./foo.nix ]; }"
+  - "{ x = import ../shell/bat.nix; }"

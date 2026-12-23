@@ -1,0 +1,6 @@
+id: no-whole-dir-copy
+valid:
+  - '{ src = ./assets; f = ./foo.sh; repo = ../..; }'
+invalid:
+  - '{ src = ./.; }'
+  - '{ s = "${./.}/x"; }'

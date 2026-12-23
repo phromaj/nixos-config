@@ -1,0 +1,7 @@
+# ast-grep: the architecture rules of AGENTS.md, one file per rule in
+# lint/rules/ with valid/invalid cases in lint/rule-tests/. Run by
+# the prek pre-commit hook and the CI `lint` check, through
+# `lint architecture`, which adds the path-dependent rule (lint/host-own-slots.yml.in).
+ruleDirs: [lint/rules]
+testConfigs:
+  - testDir: lint/rule-tests

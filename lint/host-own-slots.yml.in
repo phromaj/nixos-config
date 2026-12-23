@@ -1,0 +1,14 @@
+id: host-own-slots-@platform@-@host@
+language: nix
+severity: error
+message: Only define slots for @host@ in this directory.
+note: Define flake.modules.(nixos|darwin|homeManager).<machine> or flake.(nixos|darwin)Configurations.<machine>. A shared feature gets its own file outside modules/hosts/ (one feature per file).
+files: [modules/hosts/@platform@/@host@/**]
+rule:
+  kind: attrpath
+  regex: ^(nixos|darwin|homeManager|perSystem|flake)(\.|$)
+  not:
+    regex: ^(flake\.modules\.(nixos|darwin|homeManager)\.@host@|flake\.(nixos|darwin)Configurations\.@host@)(\.|$)
+  inside:
+    kind: binding
+    not: { inside: { kind: binding, stopBy: end } }
