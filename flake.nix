@@ -29,6 +29,11 @@
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
     import-tree.url = "github:denful/import-tree";
+    # Generates and installs the Git hooks (modules/general/git-hooks.nix).
+    git-hooks = {
+      url = "github:cachix/git-hooks.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # AI coding agents, updated daily. No `follows`: it would lose their cache.
     llm-agents.url = "github:numtide/llm-agents.nix";
