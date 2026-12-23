@@ -17,6 +17,8 @@ in
       base
       server
       homeserver
+
+      adguardhome
     ];
   };
 
