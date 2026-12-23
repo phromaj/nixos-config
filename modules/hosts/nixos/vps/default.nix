@@ -22,6 +22,7 @@ in
       vps
 
       web-stack
+      cloudflare-origin
     ];
   };
 
