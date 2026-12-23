@@ -1,0 +1,29 @@
+# Example recipients: nobody holds their private keys, and every secrets.yaml
+# holds placeholder values. Replace both before use.
+#
+# Who can open each secrets file: the machine it belongs to, plus the admin key
+# (yours, ~/.config/sops/age/keys.txt) to edit them. modules/hosts/secrets.yaml
+# holds secrets several machines use; every machine with secrets opens it.
+# Servers decrypt with their SSH host key (as age). macbook would use the admin
+# key itself.
+keys:
+  - &homeserver age1uczj9ar0cyxl6uhtyy2tu3ut0fswn353ahwl7tplaudc5730qetsz6r8zh
+  - &vps age1q2jrhrch2sy4dldj69ut6lvfngcxj4e8hler2axgk2j4m86zh50q9l3t32
+  - &admin age1mv40w4ups45v5vftjmkdypsyc2f745cfut9ha8z6pxdgkkfrqs5qe88lnq
+creation_rules:
+  - path_regex: modules/hosts/secrets\.yaml$
+    key_groups:
+      - age:
+          - *homeserver
+          - *vps
+          - *admin
+  - path_regex: modules/hosts/nixos/vps/secrets\.yaml$
+    key_groups:
+      - age:
+          - *vps
+          - *admin
+  - path_regex: modules/hosts/nixos/homeserver/secrets\.yaml$
+    key_groups:
+      - age:
+          - *homeserver
+          - *admin

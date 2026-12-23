@@ -23,6 +23,8 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Use the same nixpkgs as the signed installer in the upstream cache.
+    sops-nix.url = "github:Mic92/sops-nix";
 
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
