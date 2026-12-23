@@ -22,5 +22,6 @@ in
     pi
     antigravity
     rex
+    skills
   ];
 }

@@ -20,6 +20,7 @@ in
       macbook
 
       rex
+      skills
     ];
   };
 
