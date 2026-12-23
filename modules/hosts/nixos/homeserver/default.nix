@@ -21,6 +21,7 @@ in
       backup-mirror
       ci-publish
       adguardhome
+      immich
     ];
   };
 
