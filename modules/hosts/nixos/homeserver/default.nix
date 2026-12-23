@@ -18,6 +18,7 @@ in
       server
       homeserver
 
+      backup-mirror
       adguardhome
     ];
   };
