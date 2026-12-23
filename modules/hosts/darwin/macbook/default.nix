@@ -27,6 +27,8 @@ in
     home-manager.users.alice.imports = with homeManager; [
       base
       common
+
+      rustdesk
     ];
   };
 }

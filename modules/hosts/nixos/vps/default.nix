@@ -23,6 +23,7 @@ in
 
       web-stack
       cloudflare-origin
+      rustdesk
     ];
   };
 
