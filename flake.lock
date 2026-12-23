@@ -103,6 +103,26 @@
         "url": "https://install.determinate.systems/determinate-nixd/tag/v3.25.0/x86_64-linux"
       }
     },
+    "disko": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797487853,
+        "narHash": "sha256-VIwO+hqaTPucB9gInsZNw3VCpLr+irPc+nq6IVZhpAc=",
+        "owner": "nix-community",
+        "repo": "disko",
+        "rev": "a4a30114d91417e1cb2e211418eb8a952cbfd760",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "disko",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -201,6 +221,27 @@
       "original": {
         "type": "tarball",
         "url": "https://flakehub.com/f/cachix/git-hooks.nix/0.1.941"
+      }
+    },
+    "home-manager": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797704460,
+        "narHash": "sha256-vJwVuPSAgaguvZVio39P/dAYZvXuGq5iHJxAwUh1TF8=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "9119e111003c5f7bacaf5c51e554f93d8c32f1f1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "ref": "release-26.11",
+        "repo": "home-manager",
+        "type": "github"
       }
     },
     "import-tree": {
@@ -388,7 +429,9 @@
     "root": {
       "inputs": {
         "determinate": "determinate",
+        "disko": "disko",
         "flake-parts": "flake-parts_2",
+        "home-manager": "home-manager",
         "import-tree": "import-tree",
         "llm-agents": "llm-agents",
         "nixpkgs": "nixpkgs_4",
