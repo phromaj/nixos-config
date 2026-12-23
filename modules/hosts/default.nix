@@ -13,5 +13,6 @@ in
     bat
     git
     dev
+    agent-settings
   ];
 }
